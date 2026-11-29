@@ -222,7 +222,7 @@ namespace CapstoneProjectPUSH_API.Controllers
             {
                 List<WorkoutExercise> items = await _db.WorkoutExercises.Where(we => we.WorkoutId == workoutId).ToListAsync();
                 List<WorkoutFavourite> favourites = await _db.WorkoutFavourites.Where(f => f.WorkoutId == workoutId).ToListAsync();
-                List<Note> notes = await _db.Notes.Where(n => n.WorkoutId == workoutId).ToListAsync();
+                List<Note> notes = await _db.Notes.Where(n => n.WorkoutId == workoutId && n.UserId == workout.UserId).ToListAsync();
 
                 // Removes all associated content
                 _db.WorkoutExercises.RemoveRange(items);

@@ -304,7 +304,7 @@ namespace CapstoneProjectPUSH_API.Controllers
         }
 
         // DELETE api/workouts/id
-        // Also removes its exercises, notes and favourites
+        // Also removes its exercises, owner's notes and favourites
         [HttpDelete("{id}")]
         [Authorize(Roles = "Admin,Member")]
         public async Task<IActionResult> DeleteWorkout(int id)
@@ -321,7 +321,7 @@ namespace CapstoneProjectPUSH_API.Controllers
 
             List<WorkoutExercise> items = await _db.WorkoutExercises.Where(we => we.WorkoutId == id).ToListAsync();
             List<WorkoutFavourite> favourites = await _db.WorkoutFavourites.Where(f => f.WorkoutId == id).ToListAsync();
-            List<Note> notes = await _db.Notes.Where(n => n.WorkoutId == id).ToListAsync();
+            List<Note> notes = await _db.Notes.Where(n => n.WorkoutId == id && n.UserId == userId).ToListAsync();
 
             // Delete workout and all related items
             _db.WorkoutExercises.RemoveRange(items);
